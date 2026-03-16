@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Platform, Pressable, SafeAreaView, StyleSheet, Text, View } from "react-native";
 import MapView, { Marker, Region } from "react-native-maps";
-import { socket } from "../services/socket";
+import { getSocket } from "../services/socket";
 
 type Coord = { latitude: number; longitude: number };
 const INITIAL: Coord = { latitude: 37.7749, longitude: -122.4194 };
@@ -32,6 +32,7 @@ export default function HelperMapScreen() {
   useEffect(() => {
     if (Platform.OS === "web") return; // ✅ no return before hooks; effect just does nothing on web
 
+    const socket = getSocket();
     if (!socket.connected) socket.connect();
 
     const onConnect = () => setStatus("connected");
